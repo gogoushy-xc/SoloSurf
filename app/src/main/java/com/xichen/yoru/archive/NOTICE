@@ -1,0 +1,32 @@
+YORU archive 包 vendor 出处与许可说明
+=====================================
+
+本目录中的以下文件派生自 Mihon 项目（Apache-2.0）：
+
+  ArchiveEntry.kt
+  ArchiveInputStream.kt
+  ArchiveReader.kt
+  EpubReader.kt
+
+上游来源：
+  项目：mihonapp/mihon
+  分支：main
+  路径：core/archive/src/main/kotlin/mihon/core/archive/
+  仓库：https://github.com/mihonapp/mihon
+  许可：Apache License, Version 2.0（https://www.apache.org/licenses/LICENSE-2.0）
+  版权：Copyright (C) Mihon contributors
+
+YORU 所做的修改：
+  1. 包名由 mihon.core.archive 改为 com.xichen.yoru.archive；
+  2. 删除 unifile 依赖：不再 vendor UniFileExtensions.kt，改由 ArchiveOpen.kt
+     以 java.io.File / android.net.Uri / ParcelFileDescriptor 直桥；
+  3. 删除 ZipWriter（YORU 只读压缩包，绝不写 NAS / 不生成压缩包）；
+  4. ArchiveInputStream 内部别名 MihonArchiveEntry 改为 YoruArchiveEntry。
+  其余读取逻辑（libarchive mmap、readNextHeader、readData）保持上游原样。
+
+本目录其余文件（NaturalOrder.kt、ArchiveOpen.kt、ArchiveBackend.kt、NOTICE）
+为 YORU 原创，同样以 Apache-2.0 与工程整体保持一致。
+
+第三方运行时依赖（坐标取自 Mihon gradle/libs.versions.toml，main 分支）：
+  me.zhanghai.android.libarchive:library:1.1.7  （7z / RAR5 native 解码，Apache-2.0）
+  org.jsoup:jsoup:1.24.1                         （EPUB OPF/spine 解析，MIT）

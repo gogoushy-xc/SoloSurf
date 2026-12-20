@@ -1,0 +1,42 @@
+# ---- 构建缓存与产物 ----
+.gradle/
+build/
+app/build/
+.kotlin/
+dist/
+output/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ---- 本地配置 ----
+local.properties
+GEMINI.md
+redlines.json
+release.ps1
+
+# ---- 签名与凭据（绝不入库） ----
+*.keystore
+*.jks
+*.p12
+*.pfx
+keystore.properties
+release-signing/
+.env
+.env.*
+secrets.properties
+
+# ---- 本机截图与临时文件 ----
+snapshots/
+shots/
+*.log
+*.tmp
+*.part
+
+# ---- IDE / 系统 ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
