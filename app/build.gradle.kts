@@ -33,8 +33,8 @@ android {
         applicationId = "com.xichen.yoru"
         minSdk = 24
         targetSdk = 37
-        versionCode = 160
-        versionName = "1.0.0"
+        versionCode = 161
+        versionName = "1.1.0"
     }
 
     signingConfigs {

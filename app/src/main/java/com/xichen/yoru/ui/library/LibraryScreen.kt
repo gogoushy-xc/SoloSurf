@@ -369,7 +369,7 @@ private fun TabletLibrary(
                 Hairline()
                 Spacer(Modifier.height(14.dp))
                 Text(
-                    "独享",
+                    "独映",
                     style = YoruType.T1.copy(color = Noir.Bone56, letterSpacing = 0.sp),
                     color = Noir.Bone40
                 )

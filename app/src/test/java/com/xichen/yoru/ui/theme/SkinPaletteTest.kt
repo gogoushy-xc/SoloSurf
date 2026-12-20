@@ -27,11 +27,17 @@ class SkinPaletteTest {
     }
 
     @Test
-    fun lightDefaultShellAndNightDarkroomPolarity() {
+    fun midnightCinemaDefaultDarkShellAndLightAlternativesPolarity() {
+        val midnight = SkinId.CYBERPUNK.palette()
+        assertTrue(midnight.dark)
+        assertEquals(MidnightCanvas, midnight.black)
+        assertEquals(GraphiteSurface, midnight.surface)
+        assertEquals(CinemaBlue, midnight.accent)
+        assertEquals(OnCinemaBlue, midnight.onAccent)
+
         assertFalse(SkinId.NOIR.palette().dark)
         assertFalse(SkinId.AZURITE.palette().dark)
         assertFalse(SkinId.XUAN.palette().dark)
-        assertTrue(SkinId.CYBERPUNK.palette().dark)
         assertEquals(Color(0xFFF5F5F7), SkinId.NOIR.palette().black)
     }
 
@@ -48,6 +54,10 @@ class SkinPaletteTest {
             assertTrue(
                 "${skin.name} stage accent contrast must be >= 4.5",
                 contrastRatio(stage.accent, stage.black) >= 4.5
+            )
+            assertTrue(
+                "${skin.name} stage onAccent on accent must be >= 4.5",
+                contrastRatio(stage.onAccent, stage.accent) >= 4.5
             )
         }
     }
@@ -71,6 +81,10 @@ class SkinPaletteTest {
             assertTrue(
                 "${skin.name} accent on surface must be >= 4.5",
                 contrastRatio(pal.accent, pal.surface) >= 4.5
+            )
+            assertTrue(
+                "${skin.name} onAccent on accent must be >= 4.5",
+                contrastRatio(pal.onAccent, pal.accent) >= 4.5
             )
         }
     }

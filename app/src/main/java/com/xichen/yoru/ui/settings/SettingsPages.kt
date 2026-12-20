@@ -429,7 +429,7 @@ internal fun StorageSettings() {
                 Text("所有文件访问权限（推荐）", style = YoruType.RowTitle)
                 Spacer(Modifier.height(3.dp))
                 Text(
-                    "允许独享读取设备上的视频、图片与字幕文件；Android 11+ 浏览本机目录需要它。",
+                    "允许独映读取设备上的视频、图片与字幕文件；Android 11+ 浏览本机目录需要它。",
                     style = YoruType.BodySmall.copy(lineHeight = 16.sp, color = Noir.Bone40)
                 )
             }
@@ -603,7 +603,7 @@ internal fun AboutSettings() {
         ReadOnlyRow("作者", "xichen")
     }
     Spacer(Modifier.height(22.dp))
-    Text("独享 / YORU", style = YoruType.T6)
+    Text("独映 · SoloSurf", style = YoruType.T6)
     Spacer(Modifier.height(6.dp))
     Text(
         "这是我独享的 moment",

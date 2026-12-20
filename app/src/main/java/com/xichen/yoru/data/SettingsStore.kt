@@ -55,7 +55,7 @@ data class AppSettings(
     val longPressRate: Float = 2.0f,
     val autoHideSeconds: Int = 5,
     val orientation: ScreenOrientation = ScreenOrientation.SYSTEM,
-    val skin: SkinId = SkinId.NOIR,
+    val skin: SkinId = SkinId.CYBERPUNK,
     /** 图片阅读模式：false 连页（上下滚），true 单页（左右翻 + 缩放旋转）。 */
     val readerPaged: Boolean = false,
     val subtitleLanguage: SubtitleLanguage = SubtitleLanguage.AUTO,
@@ -96,7 +96,7 @@ class SettingsStore(context: Context) {
         longPressRate = if (prefs.getFloat("long_press_rate", 2f) >= 2.5f) 3f else 2f,
         autoHideSeconds = prefs.getInt("auto_hide", 5).coerceIn(3, 10),
         orientation = enumOrDefault(prefs.getString("orientation", null), ScreenOrientation.SYSTEM),
-        skin = enumOrDefault(prefs.getString("skin", null), SkinId.NOIR),
+        skin = enumOrDefault(prefs.getString("skin", null), SkinId.CYBERPUNK),
         readerPaged = prefs.getBoolean("reader_paged", false),
         subtitleLanguage = enumOrDefault(prefs.getString("sub_lang", null), SubtitleLanguage.AUTO),
         subtitleFontSize = prefs.getInt("sub_size", 22).coerceIn(16, 100),

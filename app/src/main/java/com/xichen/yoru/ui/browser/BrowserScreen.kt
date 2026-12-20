@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
@@ -454,7 +455,7 @@ fun BrowserScreen(vm: YoruViewModel, screen: Screen.Browser) {
                             phase = StagePhase.OFFLINE,
                             title = if (isLocal) "需要存储权限" else "需要本地网络权限",
                             message = if (isLocal) {
-                                "Android 11 起浏览本机任意目录需要「所有文件访问」权限。请在系统设置中允许独享访问文件后重试。"
+                                "Android 11 起浏览本机任意目录需要「所有文件访问」权限。请在系统设置中允许独映访问文件后重试。"
                             } else {
                                 "Android 17 起访问 SMB 等局域网设备需要「访问本地网络设备」权限。请在系统弹窗中允许后重试。"
                             },
@@ -606,7 +607,7 @@ fun BrowserScreen(vm: YoruViewModel, screen: Screen.Browser) {
                     ) {
                         BrowseMediaFilter.entries.forEach { mode ->
                             val active = mediaFilter == mode
-                            val pillShape = RoundedCornerShape(Rhythm.CornerSmall)
+                            val pillShape = CircleShape
                             Pressable(onClick = { mediaFilter = mode }) {
                                 Box(
                                     Modifier
@@ -622,8 +623,8 @@ fun BrowserScreen(vm: YoruViewModel, screen: Screen.Browser) {
                                     Text(
                                         mode.label,
                                         style = YoruType.T1.copy(
-                                            fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
-                                            color = if (active) Color.White else Noir.Bone56
+                                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                                            color = if (active) Noir.OnChampagne else Noir.Bone56
                                         )
                                     )
                                 }

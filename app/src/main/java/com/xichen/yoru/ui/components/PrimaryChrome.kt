@@ -164,7 +164,7 @@ fun PrimaryTopBar(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            "独享",
+            "独映",
             style = YoruType.T5.copy(fontWeight = FontWeight.Medium)
         )
         Row(

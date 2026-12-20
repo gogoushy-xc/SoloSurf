@@ -310,7 +310,7 @@ object ComicSources {
         val children = dir.listFiles()
             ?: throw SourceException(
                 SourceErrorKind.PERMISSION,
-                "无法读取这个文件夹。请确认独享已获得「所有文件访问」权限。"
+                "无法读取这个文件夹。请确认独映已获得「所有文件访问」权限。"
             )
         val images = children.asSequence()
             .filter { !it.name.startsWith(".") && it.isFile && MediaTypes.isImage(it.name) }

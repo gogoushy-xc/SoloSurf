@@ -152,11 +152,36 @@ fun HomeScreen(vm: YoruViewModel) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            "独享",
-                            style = YoruType.T5Medium.copy(color = Noir.Bone)
-                        )
-                        val toggleShape = RoundedCornerShape(Rhythm.CornerSmall)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                "独映",
+                                style = YoruType.T5Medium.copy(color = Noir.Bone)
+                            )
+                            Row(
+                                Modifier
+                                    .clip(CircleShape)
+                                    .background(Noir.Surface)
+                                    .border(Rhythm.Hairline, Noir.Hairline, CircleShape)
+                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Box(
+                                    Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(Noir.StatusOk)
+                                )
+                                Text(
+                                    "NAS · READ-ONLY",
+                                    style = YoruType.Time.copy(color = Noir.Bone56)
+                                )
+                            }
+                        }
+                        val toggleShape = CircleShape
                         Pressable(onClick = onToggleNight) {
                             Row(
                                 Modifier
@@ -174,7 +199,7 @@ fun HomeScreen(vm: YoruViewModel) {
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
-                                    if (isDarkShell) "切瓷白" else "切夜间",
+                                    if (isDarkShell) "切瓷白" else "切午夜",
                                     style = YoruType.T1.copy(color = Noir.Bone56)
                                 )
                             }

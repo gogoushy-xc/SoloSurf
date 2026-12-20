@@ -38,17 +38,20 @@ object Noir {
     val Bone08: Color @Composable @ReadOnlyComposable get() = p.ink.copy(alpha = 0.08f)
 
     val Champagne: Color @Composable @ReadOnlyComposable get() = p.accent
+    val OnChampagne: Color @Composable @ReadOnlyComposable get() = p.onAccent
     val ChampagneSoft: Color @Composable @ReadOnlyComposable get() = p.accent.copy(alpha = 0.16f)
     val Amber: Color @Composable @ReadOnlyComposable get() = p.ambient
     val Danger: Color @Composable @ReadOnlyComposable get() = p.danger
     val Seal: Color @Composable @ReadOnlyComposable get() = p.seal
+    val StatusOk: Color @Composable @ReadOnlyComposable get() = p.statusOk
+    val StatusWarn: Color @Composable @ReadOnlyComposable get() = p.statusWarn
     /** 视频/图片舞台底色。 */
     val Stage: Color @Composable @ReadOnlyComposable get() = p.stage
 
     val Hairline: Color
-        @Composable @ReadOnlyComposable get() = p.ink.copy(alpha = p.hairlineAlpha)
+        @Composable @ReadOnlyComposable get() = p.hairline ?: p.ink.copy(alpha = p.hairlineAlpha)
     val HairlineStrong: Color
-        @Composable @ReadOnlyComposable get() = p.ink.copy(alpha = p.hairlineStrongAlpha)
+        @Composable @ReadOnlyComposable get() = p.hairline ?: p.ink.copy(alpha = p.hairlineStrongAlpha)
 
     val GrainAlpha: Float @Composable @ReadOnlyComposable get() = p.grainAlpha
     val IsDark: Boolean @Composable @ReadOnlyComposable get() = p.dark
@@ -77,7 +80,9 @@ object YoruType {
         @Composable @ReadOnlyComposable get() = T1.copy(color = Noir.Bone56)
     val Time: TextStyle
         @Composable @ReadOnlyComposable get() = T1.copy(
-            fontFamily = FontFamily.Monospace, color = Noir.Bone56
+            fontFamily = FontFamily.Monospace,
+            fontFeatureSettings = "tnum",
+            color = Noir.Bone56
         )
     val Button: TextStyle
         @Composable @ReadOnlyComposable get() = T3.copy(fontWeight = FontWeight.Medium)
@@ -121,10 +126,10 @@ object Rhythm {
     val S7 = 48.dp
 
     val CornerSmall = 8.dp
-    val CornerMedium = 12.dp
+    val CornerMedium = 14.dp
     val CornerLarge = 16.dp
     val CornerPill = 100.dp
-    val Hairline = 0.5.dp
+    val Hairline = 1.dp
 
     const val FastMs = 150
     const val NormalMs = 250

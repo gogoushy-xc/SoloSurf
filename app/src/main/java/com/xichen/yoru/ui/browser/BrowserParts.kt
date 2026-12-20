@@ -718,7 +718,7 @@ internal fun VideoShortcut(count: Int, resume: ResumeRecord?, onClick: () -> Uni
                         .background(Noir.Champagne),
                     contentAlignment = Alignment.Center
                 ) {
-                    PlayGlyph(Modifier.size(16.dp), color = Color.White)
+                    PlayGlyph(Modifier.size(16.dp), color = Noir.OnChampagne)
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {

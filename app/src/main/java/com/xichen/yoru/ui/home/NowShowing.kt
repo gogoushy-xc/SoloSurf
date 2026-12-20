@@ -164,15 +164,15 @@ internal fun NowShowingCard(
                 Icon(
                     Icons.Outlined.PlayArrow,
                     contentDescription = null,
-                    tint = androidx.compose.ui.graphics.Color.White,
+                    tint = Noir.OnChampagne,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     "继续全屏观看",
                     style = YoruType.T3.copy(
-                        fontWeight = FontWeight.Medium,
-                        color = androidx.compose.ui.graphics.Color.White
+                        fontWeight = FontWeight.SemiBold,
+                        color = Noir.OnChampagne
                     )
                 )
             }

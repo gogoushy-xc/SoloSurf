@@ -1,25 +1,22 @@
-# SoloSurf (独享 / YORU) — Design System Specification (`DESIGN.md`)
+# 独映 · SoloSurf — Design System Specification (`DESIGN.md`)
 
-> Derived from `VoltAgent/awesome-design-md` (`apple/DESIGN.md` — Apple Porcelain light shell + `#09090B` darkroom media stage).
+> 独立视觉定位：**Apple / Raycast 午夜影院暗房默认**（`SkinId.CYBERPUNK` 展示名「午夜影院」：午夜纯黑 `#0B0B0D` + 磨砂石墨 `#16161A` + 影院冰蓝 `#2997FF`），并保留瓷白钴蓝（`NOIR`）、浅灰松青（`AZURITE`）、钛灰朱砂（`XUAN`）3 套浅色外壳自由切换。
 
-## 1. Dual-Layer Architecture
-- **Shell Layer (Home / Browser / Settings / Sheets)**: Light Porcelain default (`#F5F5F7` canvas, `#FFFFFF` card, `#FAFAFC` raised surface, `#1D1D1F` primary ink, `#636368` muted ink, `#0066CC` single cobalt accent, `#C5221F` danger). Four switchable palettes (`NOIR`, `AZURITE`, `XUAN`, `CYBERPUNK`), all verified WCAG AA >= 4.5:1.
-- **Stage Layer (Player / Feed / Manga / MiniWindow)**: Always `#09090B` obsidian darkroom stage via `forStage()`, with `#FFFFFF` primary ink, `#A1A1A6` muted ink, `#2997FF` stage accent, and `#FF6961` stage alert.
+## 1. Dual-Layer Architecture & Color Tokens
+- **Default Midnight Cinema Shell & Stage (`SkinId.CYBERPUNK` — 午夜影院)**:
+  - `MidnightCanvas = #0B0B0D`, `MidnightDeeper = #070709`, `GraphiteSurface = #16161A`, `GraphiteRaised = #202026`, `GraphiteHairline = #2C2C34`
+  - `InkPrimary = #F5F5F7`, `InkMuted = #9E9EA8`
+  - `CinemaBlue = #2997FF` (primary CTA, playback progress, active filter; paired with `OnCinemaBlue = #09090B` for WCAG AA >= 4.5:1)
+  - `StatusOk = #34D399`, `StatusWarn = #F59E0B`, `StatusDanger = #FF5A5F`
+- **Light Shell Alternatives Preserved**: `NOIR` (瓷白钴蓝), `AZURITE` (浅灰松青), `XUAN` (钛灰朱砂), all verified WCAG AA >= 4.5:1 for ink/muted/accent/onAccent.
+- **Stage Layer (Player / Feed / Manga / MiniWindow)**: Always `#09090B` obsidian darkroom stage via `forStage()`.
 
 ## 2. Typography & Rhythm
-- Single type scale `YoruType.T1`–`T7`. Zero `copy(fontSize = ...)` calls anywhere in `app/src/main`.
-- Interactive tap targets >= `36.dp`–`40.dp` (visual icon may stay delicate at `12.dp`–`22.dp` inside a larger transparent hitbox).
+- System sans-serif only; single type scale `YoruType.T1`–`T7` with zero `copy(fontSize = ...)` calls anywhere in `app/src/main`.
+- `YoruType.Time` enforces `FontFamily.Monospace` + `fontFeatureSettings = "tnum"` so playback timecodes never jitter.
+- Interactive tap targets >= `36.dp`–`40.dp`; card corners `14.dp`, button corners `8.dp`, pill badges `CircleShape`.
 
 ## 3. Hardware-Grade HDR Badge Specification (`HdrBadge` & `PlaybackHdrBadge`)
-- **Shape**: Full pill (`RoundedCornerShape(50)`), `0.5dp` optical hairline border, leading `4.5dp`–`5dp` circular indicator dot (`ACTIVE` / `MUTED` / `DEGRADED`).
-- **Dual-Surface Material**:
-  - `HdrBadgeSurface.SHELL` (Home `NowShowingCard`, Browser `FileRow`): `#FAFAFC` (or `#202024` in darkroom skin) fill, `Noir.HairlineStrong` border, `Noir.Bone` text, `Noir.Champagne` dot.
-  - `HdrBadgeSurface.STAGE` (Player, Feed, MiniWindow, Browser `FileTile` large-grid thumbnail overlay): Fixed `Color(0xB809090B)` smoked dark-glass fill, `20%` white hairline border, pure `#FFFFFF` text, `skin.accentStage` / `skin.sealStage` dot. Never turns white on light shells.
-- **Three Density Tiers**:
-  - `REGULAR`: Format + full `HdrRules.stateLabel(state)` (settings / color inspector panels).
-  - `COMPACT`: Format + `HdrRules.compactStateLabel(state)` (omits redundant suffix when true HDR is `ENABLED` or `PENDING`; shows short `基础层` / `HDR10 层` / `已补全` / `SDR` / `降级·屏|解|缺` only when non-trivial).
-  - `MICRO`: Dot + format only (`MiniWindow` & large-grid thumbnail overlay).
-- **Zero-Collision Placement**:
-  - Immersive playback (`controlsVisible == false`): `PlaybackHdrBadge` flashes for 3s at TopEnd with `statusBarsPadding().displayCutoutPadding().padding(top = 24.dp, end = 36.dp)` and fades away cleanly.
-  - Controls visible (`controlsVisible == true`): Corner flash yields immediately; `PlaybackInlineHdrBadge` renders natively inside `PlayerTopBar` (between title and action icons) and `FeedOverlay` (inline on the top metadata row).
-  - `MiniWindow`: Renders `MICRO` dark-glass badge at TopStart (`padding(6.dp)`) and auto-hides when `compactChrome` (`width < 160dp`).
+- **Shape**: Full pill (`RoundedCornerShape(50)`), `1.dp` optical hairline border, leading `4.5dp`–`5dp` circular indicator dot (`ACTIVE` / `MUTED` / `DEGRADED`).
+- **Dual-Surface Material**: `HdrBadgeSurface.SHELL` (`Noir.SurfaceRaised`) & `HdrBadgeSurface.STAGE` (`Color(0xB809090B)` smoked dark-glass).
+- **Zero-Collision Placement**: `PlaybackHdrBadge` flashes for 3s at TopEnd with `statusBarsPadding().displayCutoutPadding()` when `controlsVisible == false`, and yields to `PlaybackInlineHdrBadge` when controls are visible.

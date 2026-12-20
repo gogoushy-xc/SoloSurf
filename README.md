@@ -1,8 +1,8 @@
-# SoloSurf / YORU
+# 独映 · SoloSurf
 
 一个直接连手机存储和家庭 SMB/NAS 的 Android 原生看片与漫画阅读器（Kotlin + Jetpack Compose + Media3 ExoPlayer）。
 
-在手机上看家里 NAS 里的电影、录屏、图集和漫画压缩包，常见工具各有一半短板：通用文件管理器浏览大图集卡、播放器手势简陋；Plex / Emby / Jellyfin 又要在 NAS 端部署服务端和刮削元数据，对散装目录和压缩包漫画反而很重。SoloSurf 不需要任何服务端，直接按目录浏览，专注把「直连 NAS 不拖垮机械盘、单手顺手、视频和漫画统一体验」做好。
+在手机上看家里 NAS 里的电影、录屏、图集和漫画压缩包，常见工具各有一半短板：通用文件管理器浏览大图集卡、播放器手势简陋；Plex / Emby / Jellyfin 又要在 NAS 端部署服务端和刮削元数据，对散装目录和压缩包漫画反而很重。**独映（SoloSurf）**不需要任何服务端，直接按目录浏览，专注把「直连 NAS 不拖垮机械盘、单手顺手、视频和漫画统一体验」做好。
 
 <p align="center">
   <img src="docs/screenshots/library.png" alt="SoloSurf 片库首页" width="31%" />
